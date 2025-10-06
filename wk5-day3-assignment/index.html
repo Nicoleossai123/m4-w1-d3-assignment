@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog — Vue + SASS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Minimal fallback styling (in case CSS doesn't load) */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 18px;
+      background: #f6f7fb;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .controls {
+      margin-bottom: 12px;
+    }
+    input {
+      padding: 8px;
+      width: 320px;
+      max-width: 90%;
+    }
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      transition: transform 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+    }
+    .card-image {
+      height: 160px;
+      overflow: hidden;
+    }
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 10px;
+    }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app" class="container">
+    <section class="controls">
+      <input v-model="query" placeholder="Search products..." />
+       Tip: Run with Live Server or <code>python -m http.server</code> so fetch('urls.txt') works.
+      </small>
+    </section>
+
+    <section class="catalog">
+      <article class="card" v-for="product in filtered" :key="product.id">
+        <div class="card-image">
+          <img :src="product.img" :alt="product.title" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ product.title }}</h3>
+          <p class="price">$ {{ product.price }}</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <small>Loaded {{ products.length }} items. Check console (F12) for debug logs.</small>
+    </footer>
+  </div>
+
+  <!-- ✅ Vue (full build for template compilation) -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+  <!-- ✅ Vue app script -->
+  <script>
+    new Vue({
+      el: "#app",
+      data: {
+        products: [],
+        query: ""
+      },
+      computed: {
+        filtered() {
+          const q = this.query.trim().toLowerCase();
+          if (!q) return this.products;
+          return this.products.filter(p => p.title.toLowerCase().includes(q));
+        }
+      },
+      methods: {
+        makeFallback(n = 8) {
+          console.warn("⚠️ Using placeholder images (no urls.txt or fetch failed).");
+          this.products = Array.from({ length: n }).map((_, i) => ({
+            id: i,
+            img: `https://via.placeholder.com/600x400?text=Item+${i + 1}`,
+            title: `Item ${i + 1}`,
+            price: (Math.random() * 30 + 5).toFixed(2)
+          }));
+        }
+      },
+      mounted() {
+        console.clear();
+        console.log("App mounted. Location:", location.href);
+
+        // 🚫 Opening from file:// disables fetch
+        if (location.protocol === "file:") {
+          console.error(
+            '❌ You are opening via "file://". Fetch("urls.txt") will fail. Use Live Server or python -m http.server.'
+          );
+          this.makeFallback();
+          return;
+        }
+
+        const filePath = "urls.txt";
+        console.log("Attempting to fetch:", filePath);
+
+        fetch(filePath)
+          .then(res => {
+            console.log("fetch() response:", res.status, res.statusText);
+            if (!res.ok) throw new Error("Fetch returned " + res.status);
+            return res.text();
+          })
+          .then(text => {
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (lines.length === 0) {
+              console.warn("urls.txt is empty. Using placeholders instead.");
+              this.makeFallback();
+              return;
+            }
+
+            this.products = lines.map((url, i) => ({
+              id: i,
+              img: url,
+              title: `Item ${i + 1}`,
+              price: (Math.random() * 30 + 5).toFixed(2)
+            }));
+
+            console.log(`✅ Loaded ${this.products.length} products from urls.txt`);
+          })
+          .catch(err => {
+            console.error("Error fetching urls.txt:", err);
+            this.makeFallback();
+          });
+      }
+    });
+  </script>
+</body>
+</html>
+  
+
+
+

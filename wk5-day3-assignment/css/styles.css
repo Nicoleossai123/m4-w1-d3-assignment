@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f6f7fb;
+  color: #222;
+  margin: 0;
+  padding: 24px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #d97706;
+  letter-spacing: 0.5px;
+}
+.site-header .subtitle {
+  color: rgb(68.1165919283, 37.3542600897, 1.8834080717);
+  margin-top: 6px;
+}
+
+.controls {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.controls input {
+  width: 320px;
+  max-width: 90%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #bbbbbb;
+  font-size: 1rem;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 15, 15, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(15, 15, 15, 0.09);
+}
+.card .card-image {
+  height: 160px;
+  overflow: hidden;
+}
+.card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card .card-body {
+  padding: 12px 14px;
+}
+.card .card-body .card-title {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+}
+.card .card-body .price {
+  font-weight: 700;
+  color: #d97706;
+  margin: 0;
+}
+
+.site-footer {
+  text-align: center;
+  margin-top: 20px;
+  color: black;
+  font-size: 0.9rem;
+}
+
+/*# sourceMappingURL=styles.css.map */
